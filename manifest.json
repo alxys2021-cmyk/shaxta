@@ -2,7 +2,7 @@
   "format_version": 2,
   "header": {
     "name": "Deadly Mine",
-    "description": "Смертельная Шахта с 70 предметами лута",
+    "description": "Смертельная шахта - редкий ивент",
     "uuid": "26262626-3737-4848-5959-707070707070",
     "version": [1, 0, 0],
     "min_engine_version": [1, 21, 90]
