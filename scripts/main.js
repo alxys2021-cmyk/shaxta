@@ -1,45 +1,38 @@
 import { world, system, ItemStack } from "@minecraft/server";
 
 // ==================== НАСТРОЙКИ ====================
-const ACTIVATE_DELAY_MS = 60 * 1000;          // 60 сек до активации
-const EVENT_DURATION_MS = 10 * 60 * 1000;     // 10 минут длится
-const SPAWN_INTERVAL_MS = 5 * 1000;           // каждые 5 сек спавн обсидиана
-const AUTO_EVENT_INTERVAL_MS = 50 * 60 * 1000; // авто ивент раз в 50 минут
-const SPAWN_RADIUS = 30;                      // радиус спавна обсидиана
-const LOOT_RADIUS = 35;                       // радиус для лута при ломании
+const ACTIVATE_DELAY_MS = 60 * 1000;
+const EVENT_DURATION_MS = 10 * 60 * 1000;
+const SPAWN_INTERVAL_MS = 5 * 1000;
+const AUTO_EVENT_INTERVAL_MS = 50 * 60 * 1000;
+const SPAWN_RADIUS = 30;
+const LOOT_RADIUS = 35;
 
 const activeMines = new Map();
 let lastAutoEvent = 0;
 
-// ==================== ~70 ЦЕННЫХ ПРЕДМЕТОВ ДЛЯ ЛУТА ====================
+// ==================== ЛУТ (~70 ПРЕДМЕТОВ) ====================
 const MINE_LOOT = [
-  // Незерит и снаряжение
   "minecraft:netherite_ingot", "minecraft:netherite_block", "minecraft:netherite_scrap",
   "minecraft:ancient_debris", "minecraft:netherite_sword", "minecraft:netherite_pickaxe",
   "minecraft:netherite_axe", "minecraft:netherite_shovel", "minecraft:netherite_hoe",
   "minecraft:netherite_helmet", "minecraft:netherite_chestplate", "minecraft:netherite_leggings",
   "minecraft:netherite_boots",
-  // Алмаз
   "minecraft:diamond_block", "minecraft:diamond", "minecraft:diamond_sword",
   "minecraft:diamond_pickaxe", "minecraft:diamond_axe", "minecraft:diamond_shovel",
   "minecraft:diamond_hoe", "minecraft:diamond_helmet", "minecraft:diamond_chestplate",
   "minecraft:diamond_leggings", "minecraft:diamond_boots", "minecraft:diamond_horse_armor",
-  // Изумруд
   "minecraft:emerald_block", "minecraft:emerald",
-  // Золото/железо/медь
   "minecraft:gold_block", "minecraft:gold_ingot", "minecraft:golden_apple",
   "minecraft:enchanted_golden_apple", "minecraft:iron_block", "minecraft:iron_ingot",
   "minecraft:copper_block", "minecraft:copper_ingot",
-  // Уникальные/редкие
   "minecraft:nether_star", "minecraft:elytra", "minecraft:dragon_egg", "minecraft:dragon_breath",
   "minecraft:beacon", "minecraft:conduit", "minecraft:totem_of_undying", "minecraft:shulker_box",
   "minecraft:end_crystal", "minecraft:trident", "minecraft:enchanted_book", "minecraft:heart_of_the_sea",
   "minecraft:nautilus_shell", "minecraft:shulker_shell", "minecraft:ghast_tear",
-  // Руды и минералы
   "minecraft:lapis_block", "minecraft:redstone_block", "minecraft:quartz_block",
   "minecraft:amethyst_block", "minecraft:echo_shard", "minecraft:blaze_rod",
   "minecraft:ender_pearl", "minecraft:ender_eye", "minecraft:magma_cream", "minecraft:phantom_membrane",
-  // Ценные блоки
   "minecraft:ender_chest", "minecraft:obsidian", "minecraft:crying_obsidian", "minecraft:glowstone",
   "minecraft:sea_lantern", "minecraft:end_stone", "minecraft:end_portal_frame", "minecraft:enchanting_table"
 ];
@@ -53,7 +46,6 @@ world.afterEvents.playerSpawn.subscribe((eventData) => {
   if (eventData.initialSpawn) {
     eventData.player.sendMessage("§a[Система] Мод «Смертельная Шахта» загружен!");
     eventData.player.sendMessage("§eКрафт: 3 незеритовых блока, 24 алмаза, 15 обсидиана, 14 золота → поставь любой блок.");
-    eventData.player.sendMessage("§eПоставь полученный обсидиан, чтобы запустить шахту.");
   }
 });
 
@@ -99,7 +91,7 @@ world.afterEvents.playerPlaceBlock.subscribe((eventData) => {
   }
 });
 
-// ==================== АКТИВАЦИЯ ШАХТЫ ====================
+// ==================== АКТИВАЦИЯ ====================
 world.afterEvents.playerPlaceBlock.subscribe((eventData) => {
   const player = eventData.player;
   const block = eventData.block;
@@ -163,7 +155,7 @@ function spawnMineBlock(mine) {
   block.setType("minecraft:obsidian");
 }
 
-// ==================== ТИКЕР ШАХТЫ ====================
+// ==================== ТИКЕР ====================
 system.runInterval(() => {
   const now = Date.now();
 
@@ -215,7 +207,7 @@ world.afterEvents.playerBreakBlock.subscribe((eventData) => {
   }
 });
 
-// ==================== АВТО-ИВЕНТ РАЗ В 50 МИНУТ ====================
+// ==================== АВТО-ИВЕНТ ====================
 system.runInterval(() => {
   const now = Date.now();
   if (now - lastAutoEvent >= AUTO_EVENT_INTERVAL_MS) {
